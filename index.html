@@ -19,10 +19,170 @@
     background: radial-gradient(circle at center, transparent 35%, rgba(0,0,0,0.85) 100%);
     z-index: 2;
   }
+
+  /* ========== СТАРТОВЫЙ ЭКРАН ========== */
+  #start-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    background: rgba(2, 1, 10, 0.55);
+    backdrop-filter: blur(6px);
+    transition: opacity 0.8s ease;
+  }
+  #start-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .start-card {
+    background: rgba(15, 10, 35, 0.85);
+    border: 1px solid rgba(255, 210, 130, 0.35);
+    border-radius: 20px;
+    padding: 32px 28px;
+    max-width: 360px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 190, 90, 0.15), inset 0 0 20px rgba(255, 190, 90, 0.05);
+    font-family: 'Georgia', serif;
+  }
+  .start-card h2 {
+    color: #ffe2a8;
+    font-size: 20px;
+    font-weight: normal;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(255, 200, 100, 0.5);
+  }
+  .start-card input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 210, 130, 0.4);
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    font-size: 16px;
+    font-family: 'Georgia', serif;
+    outline: none;
+    text-align: center;
+    margin-bottom: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .start-card input:focus {
+    border-color: rgba(255, 210, 130, 0.9);
+    box-shadow: 0 0 15px rgba(255, 200, 100, 0.3);
+  }
+  .start-card button {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #ffcf70, #ff9a40);
+    color: #1a1000;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .start-card button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(255, 190, 90, 0.5);
+  }
+  .start-card .error {
+    color: #ff8080;
+    font-size: 14px;
+    margin-top: 12px;
+    min-height: 20px;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+  .start-card.shake {
+    animation: shake 0.4s;
+  }
+
+  /* ========== КАРТОЧКА С ТЕКСТОМ ПОСЛЕ РАЗБЛОКИРОВКИ ========== */
+  #message-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+    padding: 20px;
+  }
+  #message-screen.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .message-card {
+    background: rgba(10, 6, 25, 0.78);
+    border: 1px solid rgba(255, 210, 130, 0.25);
+    border-radius: 20px;
+    padding: 28px 26px;
+    max-width: 440px;
+    width: 100%;
+    max-height: 70vh;
+    overflow-y: auto;
+    color: #f5e9d0;
+    font-family: 'Georgia', serif;
+    font-size: 15px;
+    line-height: 1.65;
+    box-shadow: 0 0 50px rgba(255, 190, 90, 0.12);
+    backdrop-filter: blur(8px);
+    text-align: left;
+  }
+  .message-card h3 {
+    color: #ffe2a8;
+    font-size: 22px;
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 18px;
+    text-shadow: 0 0 15px rgba(255, 200, 100, 0.5);
+  }
+  .message-card p {
+    margin-bottom: 14px;
+  }
+  .message-card .signature {
+    text-align: right;
+    color: #ffcf70;
+    font-style: italic;
+    margin-top: 18px;
+  }
 </style>
 </head>
 <body>
 <div class="vignette"></div>
+
+<!-- Стартовый экран -->
+<div id="start-screen">
+  <div class="start-card" id="start-card">
+    <h2>Как я тебя вечно называл в отношениях?</h2>
+    <input type="text" id="answer-input" placeholder="Напиши ответ..." autocomplete="off" />
+    <button id="answer-btn">Ответить</button>
+    <div class="error" id="error-msg"></div>
+  </div>
+</div>
+
+<!-- Экран с текстом после разблокировки -->
+<div id="message-screen">
+  <div class="message-card">
+    <h3>Солнышко...</h3>
+    <p>Я долго думал, что сказать. И понимаю, что самое важное — это не слова, которые мы бросаем в ссоре, а то, что есть между нами на самом деле.</p>
+    <p>Прости меня за то, что не всегда слышу тебя. За слова, которые ранят. Знаю, мы оба цепляем друг друга, и я не ищу виноватых — я просто хочу, чтобы ты знала: всё это не зря.</p>
+    <p>Самое ценное, что я понимаю — ты любишь меня искренне. По-настоящему. А я, дурак, не замечаю этого в суете. И сейчас, когда всё утихло, я вижу это яснее, чем когда-либо.</p>
+    <p>Я не держу на тебя зла. Наоборот — я благодарен. За тепло, за смех, за то, что ты есть рядом. За то, что учишь меня чувствовать.</p>
+    <p>Пусть этот Новый год принесёт тебе спокойствие и радость. Пусть рядом будут люди, которые это ценят. А я... я всё ещё люблю тебя. Тихо. Без условий. Без требований.</p>
+    <p class="signature">С Новым годом, Солнышко.<br>Спасибо, что ты есть.</p>
+  </div>
+</div>
 
 <script src="three.min.js"></script>
 <script>
@@ -211,7 +371,7 @@ const starsMid  = createStars(2000, 2.0, 0.6, 5000);
 const starsNear = createStars(800,  3.2, 0.9, 3500);
 scene.add(starsFar, starsMid, starsNear);
 
-// ========== КОСМИЧЕСКАЯ ПЫЛЬ ВОКРУГ ГАЛАКТИКИ ==========
+// ========== КОСМИЧЕСКАЯ ПЫЛЬ ==========
 const dustGeo = new THREE.BufferGeometry();
 const DUST_COUNT = 2500;
 const dustPositions = new Float32Array(DUST_COUNT * 3);
@@ -236,7 +396,7 @@ const dustMat = new THREE.PointsMaterial({
 const cosmicDust = new THREE.Points(dustGeo, dustMat);
 scene.add(cosmicDust);
 
-// ========== ТУМАННОСТЬ НА ФОНЕ ==========
+// ========== ТУМАННОСТЬ ==========
 function makeNebulaTexture() {
   const canvas = document.createElement('canvas');
   const size = 1024;
@@ -279,25 +439,57 @@ nebula.scale.set(5000, 5000, 1);
 nebula.position.set(0, 0, -1500);
 scene.add(nebula);
 
-// ========== УПРАВЛЕНИЕ МЫШКОЙ / ПАЛЬЦЕМ ==========
+// ========== УПРАВЛЕНИЕ ==========
 let isDragging = false;
-// ========== ЗУМ ==========
-let targetDistance = 1100;   // куда хотим приблизиться/отдалиться
-let currentDistance = 1100;  // текущее расстояние (плавно догоняет target)
-const MIN_DISTANCE = 450;
-const MAX_DISTANCE = 2200;
-
-// Колёсико мышки
-renderer.domElement.addEventListener('wheel', (e) => {
-  e.preventDefault();
-  targetDistance += e.deltaY * 0.8;
-  targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance));
-}, { passive: false });
 let prevX = 0;
 let prevY = 0;
 let rotY = 0;
 let rotX = 0.65;
 
+let targetDistance = 1100;
+let currentDistance = 1100;
+const MIN_DISTANCE = 450;
+const MAX_DISTANCE = 2200;
+
+let unlocked = false;
+
+// ========== СТАРТОВЫЙ ЭКРАН ==========
+const startScreen = document.getElementById('start-screen');
+const startCard = document.getElementById('start-card');
+const answerInput = document.getElementById('answer-input');
+const answerBtn = document.getElementById('answer-btn');
+const errorMsg = document.getElementById('error-msg');
+const messageScreen = document.getElementById('message-screen');
+
+function checkAnswer() {
+  const val = answerInput.value.trim().toLowerCase();
+  if (val === 'солнышко' || val === 'солнышко!' || val === 'солнышко ❤️') {
+    unlocked = true;
+    startScreen.classList.add('hidden');
+    setTimeout(() => {
+      startScreen.style.display = 'none';
+    }, 800);
+
+    // Показываем текст после разблокировки через 4 секунды
+    setTimeout(() => {
+      messageScreen.classList.add('visible');
+    }, 4000);
+  } else {
+    startCard.classList.remove('shake');
+    void startCard.offsetWidth;
+    startCard.classList.add('shake');
+    errorMsg.textContent = 'Попробуй ещё раз, любимая ❤️';
+    answerInput.value = '';
+    answerInput.focus();
+  }
+}
+
+answerBtn.addEventListener('click', checkAnswer);
+answerInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') checkAnswer();
+});
+
+// ========== МЫШКА / ТАЧ ==========
 renderer.domElement.addEventListener('mousedown', (e) => {
   isDragging = true;
   prevX = e.clientX;
@@ -319,7 +511,12 @@ window.addEventListener('mouseup', () => {
   isDragging = false;
 });
 
-// ========== ТАЧ: ВРАЩЕНИЕ И ЗУМ ==========
+renderer.domElement.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  targetDistance += e.deltaY * 0.8;
+  targetDistance = Math.max(MIN_DISTANCE, Math.min(MAX_DISTANCE, targetDistance));
+}, { passive: false });
+
 let lastPinchDist = 0;
 
 renderer.domElement.addEventListener('touchstart', (e) => {
@@ -373,7 +570,7 @@ function animate() {
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
 
-  if (!isDragging) {
+  if (unlocked && !isDragging) {
     rotY += 0.002;
   }
   galaxyGroup.rotation.y = rotY;
@@ -385,7 +582,7 @@ function animate() {
   cosmicDust.rotation.y = t * 0.03;
   nebula.material.rotation = t * 0.01;
 
-  if (!sunAppeared && t > 2) sunAppeared = true;
+  if (unlocked && !sunAppeared && t > 2) sunAppeared = true;
   if (sunAppeared) {
     sun.material.opacity = Math.min(1, sun.material.opacity + 0.015);
     sunText.material.opacity = Math.min(1, sunText.material.opacity + 0.02);
@@ -393,14 +590,13 @@ function animate() {
     sun.scale.set(450 * pulse, 450 * pulse, 1);
   }
 
-// Плавно подтягиваем текущую дистанцию к целевой
-currentDistance += (targetDistance - currentDistance) * 0.08;
+  currentDistance += (targetDistance - currentDistance) * 0.08;
 
-// Камера «дышит» и смотрит в центр, но расстояние теперь по зуму
-camera.position.x = Math.sin(t * 0.15) * 40;
-camera.position.y = 420 * (currentDistance / 1100) + Math.sin(t * 0.2) * 30;
-camera.position.z = currentDistance + Math.sin(t * 0.1) * 50 * (currentDistance / 1100);
-camera.lookAt(0, 0, 0);
+  camera.position.x = Math.sin(t * 0.15) * 40;
+  camera.position.y = 420 * (currentDistance / 1100) + Math.sin(t * 0.2) * 30;
+  camera.position.z = currentDistance + Math.sin(t * 0.1) * 50 * (currentDistance / 1100);
+  camera.lookAt(0, 0, 0);
+
   renderer.render(scene, camera);
 }
 animate();
